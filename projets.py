@@ -407,87 +407,85 @@ def _gallery():
         st.info("Les projets seront bientôt disponibles.")
         return  # Les autres onglets continuent de fonctionner.
 
-    # ÉTAPE 7 — Afficher les cartes filtrées
-    # Deux cartes au maximum ; retour à la ligne sur écran étroit.
-    with st.container(
-        width=1100,
-        horizontal=True,
-        gap="medium",
-    ):
-        for project in visible:
-            spec = project.get("cover") or {}
-            caption = spec.get("caption") or project["title"]
-            image = _load_image(spec)
+    # ÉTAPE 7 — Afficher deux projets par ligne sur grand écran
+    # Chaque rangée possède deux colonnes de même largeur.
+    for row_start in range(0, len(visible), 2):
+        columns = st.columns(2, gap="medium")
+        row_projects = visible[row_start:row_start + 2]
 
-            if image is not None:
-                # Afficher toute l'image sans la déformer ni la rogner.
-                preview = image.copy()
-                preview.thumbnail((1200, 800))
+        for column, project in zip(columns, row_projects):
+            with column:
+                spec = project.get("cover") or {}
+                caption = spec.get("caption") or project["title"]
+                image = _load_image(spec)
 
-                buffer = BytesIO()
-                preview.save(buffer, format="PNG")
+                if image is not None:
+                    # Préserver les proportions de l’image.
+                    preview = image.copy()
+                    preview.thumbnail((1200, 800))
 
-                encoded = base64.b64encode(
-                    buffer.getvalue()
-                ).decode("ascii")
+                    buffer = BytesIO()
+                    preview.save(buffer, format="PNG")
 
-                media = (
-                    f'<img src="data:image/png;base64,{encoded}" '
-                    f'alt="{escape(caption, quote=True)}">'
-                )
-            else:
-                # Même hauteur pour une couverture manquante.
-                media = (
-                    '<span role="img" '
-                    f'aria-label="{escape(caption, quote=True)} : '
-                    'visuel indisponible">'
-                    'Visuel à venir</span>'
-                )
+                    encoded = base64.b64encode(
+                        buffer.getvalue()
+                    ).decode("ascii")
 
-            labels = [
-                project.get("category", ""),
-                *project.get("tools", []),
-            ]
+                    media = (
+                        f'<img src="data:image/png;base64,{encoded}" '
+                        f'alt="{escape(caption, quote=True)}">'
+                    )
+                else:
+                    media = (
+                        '<span role="img" '
+                        f'aria-label="{escape(caption, quote=True)} : '
+                        'visuel indisponible">'
+                        'Visuel à venir</span>'
+                    )
 
-            badges = "".join(
-                f'<span class="pj-badge">'
-                f'{escape(str(label))}</span>'
-                for label in labels
-                if str(label).strip()
-            )
+                labels = [
+                    project.get("category", ""),
+                    *project.get("tools", []),
+                ]
 
-            title = escape(project["title"])
-            description = escape(
-                project.get("description", "")
-            )
-
-            with st.container(
-                width=520,
-                border=True,
-                key=PREFIX + "card_" + project["id"],
-            ):
-                # Un seul bloc HTML complet pour l'aperçu.
-                # Le bouton reste un widget Streamlit séparé.
-                st.markdown(
-                    '<div class="pj-equal-preview">'
-                    f'<div class="pj-equal-media">{media}</div>'
-                    '<div class="pj-equal-tags">'
-                    f'<div class="pj-badges">{badges}</div>'
-                    '</div>'
-                    f'<h3 class="pj-equal-title">{title}</h3>'
-                    '<p class="pj-equal-description">'
-                    f'{description}</p>'
-                    '</div>',
-                    unsafe_allow_html=True,
+                badges = "".join(
+                    f'<span class="pj-badge">'
+                    f'{escape(str(label))}</span>'
+                    for label in labels
+                    if str(label).strip()
                 )
 
-                st.button(
-                    "Découvrir le projet",
-                    key=PREFIX + "open_" + project["id"],
-                    on_click=_navigate,
-                    args=(project["id"],),
+                title = escape(project["title"])
+                description = escape(
+                    project.get("description", "")
+                )
+
+                # La carte remplit sa colonne, sans largeur fixe.
+                with st.container(
                     width="stretch",
-                )
+                    border=True,
+                    key=PREFIX + "card_" + project["id"],
+                ):
+                    st.markdown(
+                        '<div class="pj-equal-preview">'
+                        f'<div class="pj-equal-media">{media}</div>'
+                        '<div class="pj-equal-tags">'
+                        f'<div class="pj-badges">{badges}</div>'
+                        '</div>'
+                        f'<h3 class="pj-equal-title">{title}</h3>'
+                        '<p class="pj-equal-description">'
+                        f'{description}</p>'
+                        '</div>',
+                        unsafe_allow_html=True,
+                    )
+
+                    st.button(
+                        "Découvrir le projet",
+                        key=PREFIX + "open_" + project["id"],
+                        on_click=_navigate,
+                        args=(project["id"],),
+                        width="stretch",
+                    )
 
 
 # ÉTAPE 6 — Afficher le détail d’un projet
