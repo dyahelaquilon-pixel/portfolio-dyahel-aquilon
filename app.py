@@ -24,7 +24,7 @@ with st.sidebar:
     st.markdown("<br>", unsafe_allow_html=True)
 
     # 📄 Bouton de téléchargement du CV
-    with open("CV_Dyahel_AQUILON.pdf", "rb") as cv:
+    with open("CV_Dyahel_Aquilon.pdf", "rb") as cv:
         st.download_button(
             label="📄 Télécharger mon CV",
             data=cv,
