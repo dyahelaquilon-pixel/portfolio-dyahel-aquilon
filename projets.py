@@ -108,7 +108,136 @@ PROJECTS = [
         "context": "", "objective": "", "role": "", "steps": [],
         "choices": [], "learning": "", "external_url": "",
     },
+    # PROJET 1 — Outoria — création d’un logo
+    {
+        "id": "outoria_logo",
+        "type": "gallery",
+        "title": "Outoria — création d’un logo",
+        "category": "Identité visuelle",
+        "description": "Un logo pour une marque fictive qui encourage un usage plus équilibré des écrans.",
+        "tools": ["Illustrator"],
+        "cover": {
+            "path": "outoria/logo.webp",
+            "caption": "Logo Outoria — symbole de téléphone, pousse et accent vert"
+        },
+        "images": [
+            {
+                "path": "outoria/logo.webp",
+                "caption": "Logo de la marque fictive Outoria, réalisé sur Illustrator"
+            }
+        ],
+        "context": "Dans le cadre d’un projet étudiant individuel, le brief demandait de créer sur Illustrator le logo d’Outoria, une marque fictive engagée pour un usage plus sain des écrans. L’identité devait être simple, moderne et cohérente avec sa mission : retrouver un équilibre entre vie numérique et vie réelle.\n\nMon logo y répond en associant un téléphone, une pousse et une touche de vert pour évoquer cet équilibre.",
+        "objective": "",
+        "role": "Création du logo dans le cadre d’un projet étudiant individuel.",
+        "steps": [],
+        "choices": [],
+        "learning": "",
+        "external_url": ""
+    },
+
+    # PROJET 2 — Outoria — Sortez du cadre
+    {
+        "id": "outoria_sortez_du_cadre",
+        "type": "gallery",
+        "title": "Outoria — Sortez du cadre",
+        "category": "Création de contenu",
+        "description": "Un concept board qui utilise l’univers de la mode pour inviter à vivre au-delà des écrans.",
+        "tools": [
+            "Photoshop"
+        ],
+        "cover": {
+            "path": "outoria/sortez_du_cadre.webp",
+            "caption": "Sortez du cadre — des mannequins sortent visuellement d’un smartphone"
+        },
+        "images": [
+            {
+                "path": "outoria/sortez_du_cadre.webp",
+                "caption": "Concept board Outoria : photomontage, accroche et présentation de l’idée"
+            }
+        ],
+        "context": "Ce projet étudiant individuel consistait à réaliser sur Photoshop un concept board pour l’opération « Sortez du cadre » d’Outoria. À partir du thème de la déconnexion et d’éléments textuels fournis, il fallait concevoir un visuel créatif et une composition graphique cohérente.\n\nMon photomontage y répond en faisant sortir des mannequins d’un smartphone pour illustrer le passage de l’écran à une expérience vécue.",
+        "objective": "",
+        "role": "Réalisation du photomontage et du concept board dans le cadre d’un projet étudiant individuel.",
+        "steps": [],
+        "choices": [],
+        "learning": "",
+        "external_url": ""
+    },
+
+    # PROJET 3 — #AFFICHELA — Jusqu’où irais-tu ?
+    {
+        "id": "campagne_affiche_la",
+        "type": "carousel",
+        "title": "#AFFICHELA — Jusqu’où irais-tu ?",
+        "category": "Communication digitale",
+        "description": "Une campagne de sensibilisation qui associe stratégie de communication, concept interactif et création visuelle sur Photoshop.",
+        "tools": [
+            "Photoshop"
+        ],
+        "cover": {
+            "path": "sensibilisation/affiche_la.webp",
+            "caption": "#AFFICHELA — une jeune femme face à des commentaires hostiles sur les réseaux sociaux"
+        },
+        "images": [
+            {
+                "path": "sensibilisation/page_02_brief.png",
+                "caption": "Brief de la campagne : sensibiliser aux dérives du numérique"
+            },
+            {
+                "path": "sensibilisation/page_04_thematique.png",
+                "caption": "Thématique : hypersexualisation, réseaux sociaux et intelligence artificielle"
+            },
+            {
+                "path": "sensibilisation/page_05_problematique.png",
+                "caption": "Problématique : exposition progressive, validation sociale et pression du groupe"
+            },
+            {
+                "path": "sensibilisation/page_06_promesse.png",
+                "caption": "Promesse du concept et ton recherché pour sensibiliser"
+            },
+            {
+                "path": "sensibilisation/page_07_objectifs_cibles.png",
+                "caption": "Objectifs de sensibilisation et publics visés"
+            },
+            {
+                "path": "sensibilisation/page_08_concept_creatif.png",
+                "caption": "Concept proposé : jeu interactif, rupture finale et slogan"
+            },
+            {
+                "path": "sensibilisation/page_09_identite_visuelle.png",
+                "caption": "Planche de références et direction artistique inspirée des réseaux sociaux et du gaming"
+            },
+            {
+                "path": "sensibilisation/page_11_argumentaire.png",
+                "caption": "Argumentaire créatif : effets recherchés du concept, sans mesure de résultats"
+            },
+            {
+                "path": "sensibilisation/affiche_la.webp",
+                "caption": "Concept board final #AFFICHELA — Jusqu’où irais-tu ?"
+            }
+        ],
+        "context": "Ce projet étudiant porte sur les dérives de l’exposition en ligne, notamment l’hypersexualisation des femmes et des jeunes, amplifiée par les réseaux sociaux et les contenus liés à l’IA. La campagne « #AFFICHELA — Jusqu’où irais-tu ? » associe une réflexion stratégique, un concept de jeu interactif et un concept board réalisé sur Photoshop.\n\nCette campagne répond au brief en utilisant les codes des réseaux sociaux pour inviter les jeunes à prendre du recul sur leurs comportements en ligne.",
+        "objective": "Sensibiliser les jeunes utilisateurs à la pression sociale, à l’exposition de soi et des autres et aux risques de banalisation de ces pratiques.",
+        "role": "",
+        "steps": [
+            "Définition de la thématique, de la problématique et de la cible : les jeunes utilisateurs des réseaux sociaux.",
+            "Construction d’une promesse de prise de conscience, avec un ton immersif et progressif puis une rupture finale.",
+            "Proposition d’un jeu sur les réseaux sociaux où l’exposition augmente avant un arrêt invitant à réfléchir à ses actions.",
+            "Formulation du message : « Derrière l’écran, ce n’est pas un corps. C’est une personne. »",
+            "Définition d’une direction artistique inspirée des réseaux sociaux et du gaming, réalisation du concept board sur Photoshop et présentation de l’ensemble dans un support de campagne."
+        ],
+        "choices": [
+            "Reprendre les codes des réseaux sociaux pour rendre le sujet familier au public visé.",
+            "Prévoir une rupture dans le jeu pour questionner la banalisation de l’exposition en ligne.",
+            "Mettre en scène un téléphone, des commentaires hostiles et une personne affectée pour rendre visibles les conséquences humaines de ces interactions."
+        ],
+        "learning": "",
+        "external_url": ""
+    },
 ]
+
+
+
 
 
 # ÉTAPE 4 — Initialiser la navigation et les éléments communs

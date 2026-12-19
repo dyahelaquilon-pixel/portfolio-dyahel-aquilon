@@ -45,7 +45,7 @@ with st.sidebar:
         
         📍 Ile-de-France
         
-        📊 Data Analyst
+        📊 **Data · Marketing · Communication**
         
         🔎 Recherche d'alternance
         """)
@@ -96,161 +96,103 @@ tab_accueil, tab_dashboard, tab_projets, tab_ia = st.tabs(
 
 with tab_accueil:
 
+    # ÉTAPE 1 — Annoncer un positionnement commun aux deux métiers
+    st.title("Data, Marketing & Communication")
+    st.subheader("Dyahel AQUILON")
+    st.write(
+        "J’associe analyse de données et création de contenus pour comprendre "
+        "les publics, rendre l’information accessible et suivre les performances."
+    )
+    st.caption("Étudiante en troisième année de Bachelor Data Marketing & IA à l’EFREI.")
 
-    st.title("Mon Portfolio Data & Marketing")
+    # ÉTAPE 2 — Montrer les deux volets du profil, sans pourcentages subjectifs
+    data_col, communication_col = st.columns(2, gap="medium")
 
-    st.markdown("### Dyahel AQUILON")
-    # Chiffres clés
+    with data_col:
+        with st.container(border=True):
+            st.subheader("Analyse de données & reporting")
+            st.write(
+                "Préparer et explorer des données, construire des indicateurs "
+                "et concevoir des tableaux de bord pour éclairer les décisions."
+            )
+            st.markdown(
+                "- Préparation et analyse de données\n"
+                "- Suivi des KPI et reporting\n"
+                "- Visualisations et tableaux de bord interactifs"
+            )
+            st.caption("Python · Pandas · SQL · Excel · Power BI · Streamlit")
 
+    with communication_col:
+        with st.container(border=True):
+            st.subheader("Marketing digital & communication")
+            st.write(
+                "Créer des contenus visuels et rédactionnels, contribuer à la "
+                "communication digitale et analyser les performances des actions."
+            )
+            st.markdown(
+                "- Visuels et publications pour les réseaux sociaux\n"
+                "- Rédaction web, SEO et newsletters\n"
+                "- Création vidéo et conception d’interfaces de site web"
+            )
+            st.caption("Illustrator · Photoshop · Figma · CapCut · Brevo · Web Analytics")
 
-    col1, col2, col3, col4 = st.columns(4)
+    # ÉTAPE 3 — Relier les compétences aux expériences réellement réalisées
+    st.subheader("Des expériences à la croisée des contenus et de la performance")
 
-    card_style = """
-    background: rgba(236,72,153,0.12);
-    border: 1px solid rgba(236,72,153,0.25);
-    border-radius: 16px;
-    padding: 20px;
-    height: 150px;
-    """
+    with st.expander("FLUOW — Véligo Location | Mai à juillet 2025", expanded=True):
+        st.write(
+            "J’ai contribué à la création de visuels et à la rédaction de publications "
+            "pour Facebook, Instagram et LinkedIn, ainsi qu’à la préparation de "
+            "newsletters avec Brevo et à l’optimisation de contenus web."
+        )
+        st.write(
+            "En parallèle, j’ai participé au suivi des sources de trafic et aux "
+            "bilans de performance digitale avec Piano Analytics."
+        )
 
-    with col1:
-        st.markdown(f"""
-        <div style="{card_style}">
-            <div style="font-size:14px;color:#C9C9C9;">🎓 Formation</div>
-            <div style="font-size:32px;font-weight:700;margin-top:15px;">
-                EFREI
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+    with st.expander("Goélia | Juin à août 2026"):
+        st.write(
+            "J’ai participé à la mise à jour des contenus web, à la rédaction "
+            "d’une dizaine d’articles SEO et à la création de visuels."
+        )
+        st.write(
+            "J’ai également contribué au reporting des performances du site "
+            "avec Google Analytics et à des travaux de préparation de données dans Excel."
+        )
 
-    with col2:
-        st.markdown(f"""
-        <div style="{card_style}">
-            <div style="font-size:14px;color:#C9C9C9;">📊 Domaine</div>
-            <div style="font-size:28px;font-weight:700;margin-top:15px;">
-                Data & Marketing
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+    # ÉTAPE 4 — Expliquer les deux types d'alternance recherchés
+    st.subheader("Mon projet d’alternance")
+    st.write(
+        "Je recherche une alternance en analyse de données ou en community "
+        "management et communication digitale. Mon fil conducteur : comprendre "
+        "les publics, produire des supports utiles et évaluer les actions menées."
+    )
+    st.markdown(
+        "**Data Analyst :** analyse, reporting, suivi des KPI et tableaux de bord.  \n"
+        "**Community management :** création de contenus, contribution à "
+        "l’animation des réseaux sociaux et suivi des performances."
+    )
 
-    with col3:
-        st.markdown(f"""
-        <div style="{card_style}">
-            <div style="font-size:14px;color:#C9C9C9;">🛠️ Outils</div>
-            <div style="font-size:24px;font-weight:700;margin-top:15px;">
-                Python • SQL
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+    # À PERSONNALISER — Compléter uniquement les informations confirmées.
+    # Un champ vide n'apparaît pas dans l'interface.
+    disponibilites = {
+        "Début": "Dès que possible",
+        "Rythme": "1 semaine à l'école/ 2 semaines en entreprise",
+        "Durée": "1 an minimum",
+        "Localisation": "Île-de-France",
+    }
+    for libelle, valeur in disponibilites.items():
+        if valeur.strip():
+            st.caption(f"{libelle} : {valeur}")
 
-    with col4:
-        st.markdown(f"""
-        <div style="{card_style}">
-            <div style="font-size:14px;color:#C9C9C9;">🎯 Objectif</div>
-            <div style="font-size:28px;font-weight:700;margin-top:15px;">
-                Alternance
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
-
-    st.markdown("---")
-
-    # Présentation
-
-    with st.container(border=True):
-        st.subheader("💡 À propos de moi")
-
-        st.write("""
-        Passionnée par la donnée et la compréhension des comportements utilisateurs,
-        j'aime transformer des données complexes en informations claires et actionnables.
-
-        Ce qui m'anime : comprendre ce que révèlent les données, d'identifier des tendances pertinentes et de transformer des informations complexes en indicateurs clairs et exploitables pour accompagner les décisions métiers.
-
-        Au cours de mon parcours académique et professionnel, j'ai développé des compétences en **Python, SQL, Power BI, Création de contenu et analyse marketing**, avec une forte appétence pour le suivi de performance, la création de tableaux de bord et le pilotage d'indicateurs clés
-
-        Mon objectif est d'aider les entreprises à piloter leur activité grâce à
-        l'analyse, la visualisation de données et le suivi des performances.
-        """)
-
-    st.write("")
-    with st.container(border=True):
-
-        st.subheader("🎯 Recherche d'alternance")
-
-        st.write("""
-        Je recherche actuellement une alternance pour développer mes compétences
-        dans des environnements orientés data, marketing et performance.
-        """)
-        col1, col2 = st.columns(2)
-
-        with col1:
-            st.success("📊 Data Analyst")
-            st.success("📈 Business Intelligence Analyst")
-            st.success("📣 Marketing Analyst")
-
-        with col2:
-            st.success("📱 Digital Marketing Analyst")
-            st.success("📉 Data & Performance Analyst")
-            st.success("📋 Chargée d'études")
-
-    st.write("")
-    #Je suis **Dyahel AQUILON**, étudiante en **Bachelor Data Marketing & IA à l’EFREI** et passionnée par l'analyse des données, la visualisation et l'aide à la décision.
-
-    #Ce qui m'anime au quotidien est de comprendre ce que révèlent les données, d'identifier des tendances pertinentes et de transformer des informations complexes en indicateurs clairs et exploitables pour accompagner les décisions métiers.
-
-    #Au cours de mon parcours académique et professionnel, j'ai développé des compétences en **Python, SQL, Power BI, Power Query, Excel et analyse marketing**, avec une forte appétence pour le suivi de performance, la création de tableaux de bord et le pilotage d'indicateurs clés.
-
-    #Ce portfolio présente plusieurs projets mêlant **data analyse, data visualisation et marketing digital**, réalisés pour mettre en pratique mes apprentissages et démontrer ma capacité à transformer des données en analyses à forte valeur ajoutée.
-
-    #🎯 **Je recherche actuellement une alternance** dans les domaines de :
-
-
-    # Compétences
-    with st.container(border=True):
-
-        st.subheader("🛠️ Compétences")
-
-        st.progress(90, text="Python")
-        st.progress(85, text="Power BI")
-        st.progress(80, text="SQL")
-        st.progress(95, text="Marketing Digital")
-
-    st.write("")
-
-    # Portfolio
-
-    with st.container(border=True):
-
-        st.subheader("📁 Ce que vous trouverez dans ce portfolio")
-
-        col1, col2, col3 = st.columns(3)
-
-        with col1:
-            st.info("""
-            📊 Dashboard Marketing
-
-            Analyse de KPI,
-            visualisations interactives,
-            reporting.
-            """)
-
-        with col2:
-            st.info("""
-            📁 Études de cas
-
-            Présentation de projets,
-            analyses et recommandations.
-            """)
-
-        with col3:
-            st.info("""
-            🤖 Assistant IA
-
-            Découverte de mon profil,
-            de mes compétences et de mes projets.
-            """)
-
-    st.write("")
+    # ÉTAPE 5 — Guider le recruteur vers les preuves de compétences
+    st.subheader("À découvrir dans ce portfolio")
+    st.markdown(
+        "- **Projets :** créations de contenus, vidéo, UX/UI et étude de cas data.\n"
+        "- **Dashboard Marketing :** analyse interactive de données simulées.\n"
+        "- **Assistant IA :** DY.AI vous présente mon parcours et mes compétences."
+    )
+    st.caption("Mon CV et mes coordonnées sont accessibles dans la barre latérale.")
 
 with tab_dashboard:
     render_dashboard(DOSSIER_PROJET / "dataset_marketing_streamlit.csv")
