@@ -45,7 +45,7 @@ with st.sidebar:
         
         📍 Ile-de-France
         
-        📊 **Data · Marketing · Communication**
+        📊 Data Analyst
         
         🔎 Recherche d'alternance
         """)
@@ -96,103 +96,191 @@ tab_accueil, tab_dashboard, tab_projets, tab_ia = st.tabs(
 
 with tab_accueil:
 
-    # ÉTAPE 1 — Annoncer un positionnement commun aux deux métiers
-    st.title("Data, Marketing & Communication")
-    st.subheader("Dyahel AQUILON")
-    st.write(
-        "J’associe analyse de données et création de contenus pour comprendre "
-        "les publics, rendre l’information accessible et suivre les performances."
-    )
-    st.caption("Étudiante en troisième année de Bachelor Data Marketing & IA à l’EFREI.")
+    # ÉTAPE 1 — Présenter le positionnement du portfolio
+    st.title("Mon Portfolio Data, Marketing & Communication")
+    st.markdown("### Dyahel AQUILON")
 
-    # ÉTAPE 2 — Montrer les deux volets du profil, sans pourcentages subjectifs
-    data_col, communication_col = st.columns(2, gap="medium")
+        # ÉTAPE 2 — Afficher trois cartes, sans la carte Outils
+    col1, col2, col3 = st.columns(3)
 
-    with data_col:
-        with st.container(border=True):
-            st.subheader("Analyse de données & reporting")
-            st.write(
-                "Préparer et explorer des données, construire des indicateurs "
-                "et concevoir des tableaux de bord pour éclairer les décisions."
-            )
-            st.markdown(
-                "- Préparation et analyse de données\n"
-                "- Suivi des KPI et reporting\n"
-                "- Visualisations et tableaux de bord interactifs"
-            )
-            st.caption("Python · Pandas · SQL · Excel · Power BI · Streamlit")
+    card_style = """
+    background: rgba(236,72,153,0.12);
+    border: 1px solid rgba(236,72,153,0.25);
+    border-radius: 16px;
+    padding: 20px;
+    min-height: 160px;
+    box-sizing: border-box;
+    """
 
-    with communication_col:
-        with st.container(border=True):
-            st.subheader("Marketing digital & communication")
-            st.write(
-                "Créer des contenus visuels et rédactionnels, contribuer à la "
-                "communication digitale et analyser les performances des actions."
-            )
-            st.markdown(
-                "- Visuels et publications pour les réseaux sociaux\n"
-                "- Rédaction web, SEO et newsletters\n"
-                "- Création vidéo et conception d’interfaces de site web"
-            )
-            st.caption("Illustrator · Photoshop · Figma · CapCut · Brevo · Web Analytics")
+    with col1:
+        st.markdown(f"""
+        <div style="{card_style}">
+            <div style="font-size:14px;color:#C9C9C9;">
+                🎓 Formation
+            </div>
+            <div style="font-size:32px;font-weight:700;margin-top:15px;">
+                EFREI
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
 
-    # ÉTAPE 3 — Relier les compétences aux expériences réellement réalisées
-    st.subheader("Des expériences à la croisée des contenus et de la performance")
+    with col2:
+        st.markdown(f"""
+        <div style="{card_style}">
+            <div style="font-size:14px;color:#C9C9C9;">
+                📊 Domaines
+            </div>
+            <div style="font-size:22px;font-weight:700;
+                        line-height:1.3;margin-top:15px;">
+                Data & Marketing<br>
+                Communication & IA
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
 
-    with st.expander("FLUOW — Véligo Location | Mai à juillet 2025", expanded=True):
-        st.write(
-            "J’ai contribué à la création de visuels et à la rédaction de publications "
-            "pour Facebook, Instagram et LinkedIn, ainsi qu’à la préparation de "
-            "newsletters avec Brevo et à l’optimisation de contenus web."
-        )
-        st.write(
-            "En parallèle, j’ai participé au suivi des sources de trafic et aux "
-            "bilans de performance digitale avec Piano Analytics."
-        )
+    with col3:
+        st.markdown(f"""
+        <div style="{card_style}">
+            <div style="font-size:14px;color:#C9C9C9;">
+                🎯 Objectif
+            </div>
+            <div style="font-size:28px;font-weight:700;margin-top:15px;">
+                Alternance
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
 
-    with st.expander("Goélia | Juin à août 2026"):
-        st.write(
-            "J’ai participé à la mise à jour des contenus web, à la rédaction "
-            "d’une dizaine d’articles SEO et à la création de visuels."
-        )
-        st.write(
-            "J’ai également contribué au reporting des performances du site "
-            "avec Google Analytics et à des travaux de préparation de données dans Excel."
-        )
+    st.markdown("---")
 
-    # ÉTAPE 4 — Expliquer les deux types d'alternance recherchés
-    st.subheader("Mon projet d’alternance")
-    st.write(
-        "Je recherche une alternance en analyse de données ou en community "
-        "management et communication digitale. Mon fil conducteur : comprendre "
-        "les publics, produire des supports utiles et évaluer les actions menées."
-    )
-    st.markdown(
-        "**Data Analyst :** analyse, reporting, suivi des KPI et tableaux de bord.  \n"
-        "**Community management :** création de contenus, contribution à "
-        "l’animation des réseaux sociaux et suivi des performances."
-    )
+    # ÉTAPE 3 — Expliquer le lien entre data, marketing et communication
+    with st.container(border=True):
+        st.subheader("💡 À propos de moi")
 
-    # À PERSONNALISER — Compléter uniquement les informations confirmées.
-    # Un champ vide n'apparaît pas dans l'interface.
-    disponibilites = {
-        "Début": "Dès que possible",
-        "Rythme": "1 semaine à l'école/ 2 semaines en entreprise",
-        "Durée": "1 an minimum",
-        "Localisation": "Île-de-France",
-    }
-    for libelle, valeur in disponibilites.items():
-        if valeur.strip():
-            st.caption(f"{libelle} : {valeur}")
+        st.markdown("""
+Je suis **Dyahel AQUILON**, étudiante en troisième année de
+**Bachelor Data Marketing & Intelligence Artificielle à l’EFREI**.
 
-    # ÉTAPE 5 — Guider le recruteur vers les preuves de compétences
-    st.subheader("À découvrir dans ce portfolio")
-    st.markdown(
-        "- **Projets :** créations de contenus, vidéo, UX/UI et étude de cas data.\n"
-        "- **Dashboard Marketing :** analyse interactive de données simulées.\n"
-        "- **Assistant IA :** DY.AI vous présente mon parcours et mes compétences."
-    )
-    st.caption("Mon CV et mes coordonnées sont accessibles dans la barre latérale.")
+Curieuse et créative, j’aime comprendre les comportements des publics,
+concevoir des contenus et analyser les performances des actions digitales.
+Mon parcours me permet de développer un **double profil analytique et créatif**.
+
+Côté data, je mobilise **Python, SQL, Excel et Power BI** pour explorer
+des données, suivre des indicateurs et construire des tableaux de bord.
+Côté marketing et communication, je crée des **visuels, des publications,
+des contenus web et des vidéos**, en réfléchissant au message et au public visé.
+
+Mes expériences chez **Véligo Location et Goélia** m’ont permis de contribuer
+à la création de contenus, à la rédaction SEO et au suivi des performances
+digitales. Elles ont renforcé mon intérêt pour des missions qui associent
+**créativité, compréhension des publics et analyse des résultats**.
+        """)
+
+    st.write("")
+
+    # ÉTAPE 4 — Présenter les deux orientations de recherche
+    # Les deux colonnes conservent l'organisation de votre version initiale.
+    with st.container(border=True):
+        st.subheader("🎯 Recherche d’alternance")
+
+        st.markdown("""
+Je recherche une **alternance en Île-de-France**, en analyse de données
+ou en marketing et communication digitale.
+
+Je souhaite mettre mes compétences au service de projets concrets :
+**analyser des résultats, créer des contenus et contribuer à la visibilité
+d’une marque**.
+        """)
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+            st.markdown("**Data & analyse**")
+
+            st.success("📊 Data Analyst")
+            st.success("📈 Analyste BI & Reporting")
+            st.success("📋 Marketing / Digital Analyst")
+
+        with col2:
+            st.markdown("**Marketing & communication**")
+
+            st.success("📱 Community Manager")
+            st.success("📣 Chargée de communication digitale")
+            st.success("✏️ Assistante marketing digital")
+
+        # À PERSONNALISER : compléter uniquement les informations confirmées.
+        # Les valeurs vides ne sont pas affichées.
+        informations_alternance = {
+            "Disponibilité": "",
+            "Rythme": "",
+            "Durée": "",
+        }
+
+        for libelle, valeur in informations_alternance.items():
+            if valeur.strip():
+                st.caption(f"{libelle} : {valeur}")
+
+    st.write("")
+
+    # ÉTAPE 5 — Présenter les outils avec des jauges
+    # À PERSONNALISER : les valeurs correspondent à une autoévaluation.
+    # Chaque valeur doit être comprise entre 0 et 100.
+    with st.container(border=True):
+        st.subheader("🛠️ Outils & compétences")
+
+        st.caption("Niveaux estimés selon mon aisance dans mes projets.")
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+            st.markdown("**Data & web**")
+
+            st.progress(85, text="Python — 85 %")
+            st.progress(85, text="Power BI — 85 %")
+            st.progress(90, text="WordPress — 90 %")
+
+        with col2:
+            st.markdown("**Création de contenu**")
+
+            st.progress(90, text="CapCut — 90 %")
+            st.progress(85, text="Illustrator — 85 %")
+            st.progress(80, text="Photoshop — 80 %")
+
+    st.write("")
+
+    # ÉTAPE 6 — Conserver les trois blocs de présentation du portfolio
+    with st.container(border=True):
+        st.subheader("📁 Ce que vous trouverez dans ce portfolio")
+
+        col1, col2, col3 = st.columns(3)
+
+        with col1:
+            st.info("""
+**📊 Dashboard Marketing**
+
+Exploration de données marketing simulées,
+suivi des KPI et visualisations interactives
+pour comprendre les performances.
+            """)
+
+        with col2:
+            st.info("""
+**📁 Projets & créations**
+
+Tableaux de bord, carrousel LinkedIn,
+infographie, identité visuelle,
+campagne de sensibilisation, vidéo et UX/UI.
+            """)
+
+        with col3:
+            st.info("""
+**🤖 Assistant DY.AI**
+
+Découverte de mon parcours,
+de mes expériences et de mes compétences
+en data, marketing et communication.
+            """)
+
+    st.write("")
 
 with tab_dashboard:
     render_dashboard(DOSSIER_PROJET / "dataset_marketing_streamlit.csv")
@@ -226,246 +314,218 @@ with tab_ia:
         / "avatar.png"
     )
 
+    # ÉTAPE 1 — Présenter le double profil dans le message d'accueil
     CHAT_WELCOME = (
-        "Bonjour, je suis Dy.AI, l’assistant IA de **Dyahel AQUILON**.\n\n"
-        "Je peux vous présenter sa formation, ses compétences, ses expériences "
-        "et ses projets. Que souhaitez-vous découvrir ?"
+        "Bonjour, je suis **DY.AI**, l’assistant du portfolio de Dyahel AQUILON.\n\n"
+        "Découvrez son double profil **data, marketing et communication**, "
+        "ses expériences et ses réalisations. Que souhaitez-vous savoir ?"
     )
 
+    # ÉTAPE 2 — Centraliser les réponses préparées
+    # À PERSONNALISER : ajouter uniquement des expériences et outils réellement utilisés.
     CHAT_RESPONSES = {
         "presentation": (
-
-            "Dyahel AQUILON est étudiante en troisième année de Bachelor "
-            "Data Marketing & Intelligence Artificielle à l’EFREI.\n\n"
-
-            "Sa formation lui permet de construire un double profil : comprendre "
-            "les enjeux du marketing digital et utiliser les données pour analyser "
-            "les performances et éclairer les décisions.\n\n"
-
-            "Elle développe des compétences en programmation Python, SQL, analyse "
-            "de données, visualisation et Business Intelligence, en complément "
-            "de ses connaissances en marketing digital, acquisition et compréhension "
-            "des comportements utilisateurs.\n\n"
-
-            "Son parcours comprend également une mobilité à l’Asia Pacific University, "
-            "en Malaisie, où elle a notamment réalisé un projet Power BI consacré "
-            "au tourisme. Cette expérience internationale nourrit sa curiosité "
-            "et son intérêt pour des environnements variés."
+            "Dyahel AQUILON est étudiante en **troisième année de Bachelor Data "
+            "Marketing & IA à l’EFREI**.\n\n"
+            "Son double profil associe **analyse de données** et **marketing et communictaion digital** : "
+            "elle s’intéresse à la compréhension des publics, à la création de contenus "
+            "et au suivi des performances.\n\n"
+            "Elle recherche une alternance en **Data Analysis**, en **Marketing Digital** ou en **Business Intelligence**, en Île-de-France."
         ),
-
         "formation": (
-            "Dyahel suit un **Bachelor Data Marketing & IA à l’EFREI**.\n\n"
-            "Sa formation lui permet de développer ses compétences en analyse "
-            "de données, marketing digital et intelligence artificielle."
+            "Dyahel suit un **Bachelor Data Marketing & Intelligence Artificielle "
+            "à l’EFREI**, en troisième année.\n\n"
+            "Sa formation combine programmation, analyse et visualisation de données, "
+            "marketing digital et intelligence artificielle.\n\n"
+            "Elle a également effectué une mobilité à l’**Asia Pacific University "
+            "en Malaisie**, où elle a notamment réalisé un projet Power BI sur le tourisme."
         ),
-
         "competences": (
-            "Parmi les outils utilisés dans ses projets :\n\n"
-            "- **Python**\n"
-            "- **Pandas**\n"
-            "- **Streamlit**\n"
-            "- **Plotly**\n\n"
-            "Elle développe notamment des applications de visualisation "
-            "de données."
+            "Ses compétences se répartissent en deux volets complémentaires :\n\n"
+            "**Data et reporting**\n"
+            "- Python, Pandas et NumPy pour préparer et analyser des données.\n"
+            "- SQL et Excel pour manipuler et structurer l’information.\n"
+            "- Power BI, Streamlit et des bibliothèques de visualisation pour présenter des indicateurs.\n\n"
+            "**Marketing et communication**\n"
+            "- Création de visuels, rédaction de publications et de contenus web.\n"
+            "- SEO, newsletters avec Brevo et suivi des performances digitales.\n"
+            "- Illustrator, Photoshop, Figma et CapCut pour des réalisations graphiques, des interfaces et des vidéos."
         ),
-
+        "data": (
+            "**Pour une alternance Data Analyst**, Dyahel met en avant la préparation "
+            "de données, l’analyse des performances et la conception de tableaux de bord.\n\n"
+            "Elle développe ses compétences avec **Python, Pandas, SQL, Excel, "
+            "Power Query et Power BI**. Son portfolio comporte un dashboard marketing "
+            "interactif construit avec Streamlit sur des données simulées.\n\n"
+            "Ses stages chez Véligo Location et Goélia l’ont également familiarisée "
+            "avec le suivi des KPI et le reporting de performances digitales."
+        ),
+        "marketing et communication": (
+            "**Pour une alternance en marketing ou communication digital**, "
+            "Dyahel met en avant la création de contenus et sa capacité à en analyser les performances.\n\n"
+            "Chez Véligo Location, elle a contribué à la création de visuels et à la "
+            "rédaction de publications pour **Facebook, Instagram et LinkedIn**, ainsi "
+            "qu’à des newsletters avec Brevo. Chez Goélia, elle a notamment rédigé "
+            "une dizaine d’articles optimisés pour le SEO et participé à la mise à jour des contenus web.\n\n"
+            "Ses réalisations sont disponibles dans la partie PROJETS de ce portofolio. "
+            "Elle souhaite aussi développer ses compétences dans l’animation des communautés."
+        ),
         "experiences": (
-            "Dyahel a notamment acquis de l’expérience chez **Fluow**, "
-            "sur le projet **Véligo Location**, ainsi que chez **Goélia**.\n\n"
-            "Ses missions ont porté sur l’analyse des performances digitales, "
-            "le suivi des KPI et le reporting."
+            "**FLUOW — Véligo Location | Mai à juillet 2025**\n\n"
+            "Création de visuels et rédaction de publications pour les réseaux sociaux, "
+            "newsletters avec Brevo, optimisation de contenus et suivi des performances "
+            "avec Piano Analytics.\n\n"
+            "**Goélia | Juin à août 2026**\n\n"
+            "Mise à jour des contenus web, rédaction d’une dizaine d’articles SEO, "
+            "création de visuels, reporting avec Google Analytics et préparation de données dans Excel.\n\n"
+            "Ces expériences associent **production de contenus** et **analyse des résultats**."
         ),
-
         "projets": (
-            "Dyahel développe un **dashboard marketing interactif avec Python "
-            "et Streamlit**.\n\n"
-            "Ce projet permet de visualiser des indicateurs marketing, "
-            "d’explorer les données et d’analyser les performances "
-            "des campagnes.\n\n"
-            "Vous pouvez consulter ses réalisations dans l’onglet "
-            "**Mes projets**."
-        ),
+            "Le portfolio présente des réalisations qui associent "
+            "**analyse de données, marketing et communication visuelle** :\n\n"
 
+            "- **Dashboard marketing multicanal** : application Python et Streamlit "
+            "pour explorer des données simulées, suivre des KPI et comparer les canaux.\n\n"
+
+            "- **Carrousel LinkedIn et infographie sur le café** : création graphique "
+            "et présentation d’informations chiffrées avec Illustrator.\n\n"
+
+            "- **Refonte d’une interface d’escape game** : proposition réalisée "
+            "sur Figma, présentée avec une comparaison avant/après.\n\n"
+
+            "- **Vidéo Cominthesky** : création d’une vidéo de présentation "
+            "dans le cadre d’une candidature.\n\n"
+
+            "- **Logo Outoria** : création sur Illustrator de l’identité d’une "
+            "marque fictive qui encourage un usage plus équilibré des écrans.\n\n"
+
+            "- **Outoria — Sortez du cadre** : réalisation sur Photoshop d’un "
+            "photomontage et d’un concept board qui invitent à vivre au-delà des écrans.\n\n"
+
+            "- **#AFFICHELA - Jusqu’où irais-tu ?** : conception d’une campagne "
+            "étudiante de sensibilisation aux dérives de l’exposition en ligne. "
+            "Le projet comprend la stratégie de communication, les publics visés, "
+            "le message, un concept de jeu interactif, la direction artistique "
+            "et un concept board réalisé sur Photoshop.\n\n"
+
+            "Ces projets illustrent sa capacité à **structurer l’information, "
+            "concevoir des contenus et relier une réalisation à un objectif**.\n\n"
+
+            "Les fiches et les visuels sont accessibles dans **Projets**. "
+            "Le dashboard interactif se trouve dans **Dashboard Marketing**."
+        ),
         "objectifs": (
-            "Son objectif professionnel est de développer ses compétences "
-            "en **analyse de données** et de contribuer à des projets "
-            "permettant de transformer les données en informations utiles "
-            "à la décision."
+            "Dyahel recherche une alternance en **analyse de données** ou en "
+            "**marketing et communication digital**.\n\n"
+            "Elle souhaite contribuer à des missions concrètes : analyser et "
+            "présenter des résultats, créer des contenus et suivre leurs performances. "
+            "Son fil conducteur est de relier la compréhension des publics à des actions utiles."
         ),
-
+        "disponibilite": (
+            "Dyahel recherche une alternance en **Île-de-France**.\n\n"
+            "Elle est disponible dès que possible pour une durée d'1 an minimum de préférence. Son rythme est d'1 semaine à l'école et 2 semaines en entreprise."
+            "Ses coordonnées sont disponibles dans la barre latérale."
+        ),
         "inconnue": (
-            "Je n’ai pas encore d’information précise pour répondre "
-            "à cette question.\n\n"
-            "Vous pouvez m’interroger sur **sa formation**, "
-            "**ses compétences**, **ses expériences**, **ses projets** "
-            "ou **ses objectifs professionnels**."
+            "Je ne dispose pas encore d’une réponse précise sur ce point.\n\n"
+            "Vous pouvez me demander des informations sur **son profil data**, "
+            "**son profil marketing et communication digital**, sa formation, ses expériences ou ses projets."
         ),
     }
 
-    # À PERSONNALISER : chaque suggestion contient :
-    # un identifiant unique, le texte du bouton et la question envoyée.
+    # ÉTAPE 3 — Donner un point d'entrée à chaque type de recruteur
     CHAT_SUGGESTIONS = [
-        (
-            "formation",
-            "Formation",
-            "Quelle est sa formation ?",
-        ),
-        (
-            "competences",
-            "Compétences",
-            "Quelles sont ses compétences ?",
-        ),
-        (
-            "experiences",
-            "Expériences",
-            "Quelles sont ses expériences professionnelles ?",
-        ),
-        (
-            "projets",
-            "Projets",
-            "Quels sont ses projets ?",
-        ),
+        ("data", "Profil data", "Quel est son profil pour une alternance Data Analyst ?"),
+        ("communication", "Profil marketing et communication digital ", "Quel est son profil pour une alternance en marketing ou communication digital ?"),
+        ("experiences", "Expériences", "Quelles sont ses expériences professionnelles ?"),
+        ("projets", "Projets", "Quels sont ses projets ?"),
     ]
 
-    # ÉTAPE 3 — Reconnaître les questions avec ou sans accents
+    # ÉTAPE 4 — Reconnaître les sujets avec ou sans accents
     def normaliser_question_chat(texte):
-        # Passer en minuscules et séparer les accents des lettres.
         texte = unicodedata.normalize("NFD", texte.casefold())
-
-        # Retirer les accents.
-        texte = "".join(
-            caractere
-            for caractere in texte
-            if unicodedata.category(caractere) != "Mn"
-        )
-
-        # Simplifier les espaces et la ponctuation.
+        texte = "".join(c for c in texte if unicodedata.category(c) != "Mn")
         return " ".join(re.findall(r"\w+", texte))
 
     def reponse_chatbot(question):
         texte = normaliser_question_chat(question)
         mots = set(texte.split())
 
-        # Chercher des mots entiers évite les correspondances accidentelles
-        # à l'intérieur d'autres mots.
-        # À PERSONNALISER : ajouter ici les variantes à reconnaître.
-        regles = [
-            (
-                "formation",
-                {
-                    "formation", "formations", "etude", "etudes",
-                    "ecole", "efrei",
-                },
-            ),
-            (
-                "competences",
-                {
-                    "competence", "competences", "outil", "outils",
-                    "technologie", "technologies", "python", "pandas",
-                    "streamlit", "plotly",
-                },
-            ),
-            (
-                "experiences",
-                {
-                    "experience", "experiences", "entreprise",
-                    "entreprises", "travail", "stage", "stages",
-                    "fluow", "veligo", "goelia",
-                },
-            ),
-            (
-                "projets",
-                {
-                    "projet", "projets", "portfolio",
-                    "dashboard", "dashboards",
-                },
-            ),
-            (
-                "objectifs",
-                {
-                    "objectif", "objectifs", "avenir", "alternance",
-                },
-            ),
-            (
-                "presentation",
-                {
-                    "presentation", "presente", "profil", "parcours",
-                },
-            ),
-        ]
+        profil_data = bool(mots & {
+            "data", "analyst", "analyse", "analyses", "python", "sql", "pandas",
+            "numpy", "excel", "power", "bi", "reporting", "analytics",
+        })
+        profil_communication = bool(mots & {
+            "community", "communication", "contenu", "contenus", "redaction",
+            "social", "sociaux", "instagram", "facebook", "linkedin", "illustrator",
+            "photoshop", "capcut", "video", "videos", "newsletter", "newsletters", "seo",
+        })
 
-        for sujet, mots_cles in regles:
-            if mots & mots_cles:
-                return CHAT_RESPONSES[sujet]
+        # Reconnaître d'abord la nature de la question.
+        if mots & {"formation", "formations", "etude", "etudes", "ecole", "efrei"}:
+            return CHAT_RESPONSES["formation"]
+        if mots & {"experience", "experiences", "entreprise", "entreprises", "stage",
+                   "stages", "travail", "fluow", "veligo", "goelia"}:
+            return CHAT_RESPONSES["experiences"]
+        if mots & {"disponible", "disponibilite", "disponibilites", "rythme", "duree", "debut"}:
+            return CHAT_RESPONSES["disponibilite"]
+        if mots & {"competence", "competences", "outil", "outils", "technologie", "technologies"}:
+            if profil_data and not profil_communication:
+                return CHAT_RESPONSES["data"]
+            if profil_communication and not profil_data:
+                return CHAT_RESPONSES["communication"]
+            return CHAT_RESPONSES["competences"]
+        if mots & {"projet", "projets", "portfolio", "dashboard", "dashboards",
+                   "carrousel", "infographie", "figma", "cominthesky"}:
+            return CHAT_RESPONSES["projets"]
 
-        if "qui est" in texte or "qui es" in texte:
+        # Puis adapter la réponse au profil demandé.
+        if profil_data and profil_communication:
+            return CHAT_RESPONSES["competences"]
+        if profil_data:
+            return CHAT_RESPONSES["data"]
+        if profil_communication:
+            return CHAT_RESPONSES["communication"]
+        if mots & {"objectif", "objectifs", "avenir", "alternance", "contrat"}:
+            return CHAT_RESPONSES["objectifs"]
+        if mots & {"presentation", "presente", "profil", "parcours"} or "qui est" in texte or "qui es" in texte:
             return CHAT_RESPONSES["presentation"]
-
-        # Les salutations sont traitées après les sujets.
-        # Ainsi, « Bonjour, quelle est sa formation ? » reçoit bien
-        # la réponse sur la formation.
         if mots & {"bonjour", "salut", "hello", "bonsoir"}:
             return CHAT_WELCOME
-
-        if mots & {"merci", "remerciements"}:
-            return (
-                "Avec plaisir. Souhaitez-vous découvrir un autre aspect "
-                "du profil de Dyahel ?"
-            )
-
+        if "merci" in mots:
+            return "Avec plaisir. Souhaitez-vous découvrir un autre aspect du profil de Dyahel ?"
         return CHAT_RESPONSES["inconnue"]
 
-    # ÉTAPE 4 — Initialiser l'historique de la conversation
-    # session_state conserve les messages entre les interactions
-    # pendant la session Streamlit.
-    if CHAT_MESSAGES_KEY not in st.session_state:
+    # ÉTAPE 5 — Initialiser l'historique et actualiser uniquement le message d'accueil
+    # Les anciens échanges restent conservés. « assistant » est le rôle technique ;
+    # le nom DY.AI reste affiché par votre interface existante.
+    if not st.session_state.get(CHAT_MESSAGES_KEY):
         st.session_state[CHAT_MESSAGES_KEY] = [
-            {
-                "role": "Dy.AI",
-                "content": CHAT_WELCOME,
-            }
+            {"role": "assistant", "content": CHAT_WELCOME}
         ]
+    else:
+        st.session_state[CHAT_MESSAGES_KEY][0] = {
+            "role": "assistant", "content": CHAT_WELCOME
+        }
 
-    # ÉTAPE 5 — Traiter les messages avec des callbacks
-    # Un callback s'exécute avant le réaffichage de l'interface.
-    # Le nouvel échange sera donc immédiatement présent dans l'historique.
+    # ÉTAPE 6 — Conserver les mêmes callbacks pour votre interface actuelle
     def traiter_question_chat(question):
         question = str(question or "").strip()
-
-        # Ignorer les messages vides sans bloquer les autres onglets.
         if not question:
             return
-
-        reponse = reponse_chatbot(question)
-
-        # Ajouter la question et la réponse une seule fois.
         st.session_state[CHAT_MESSAGES_KEY] = [
             *st.session_state[CHAT_MESSAGES_KEY],
-            {
-                "role": "user",
-                "content": question,
-            },
-            {
-                "role": "assistant",
-                "content": reponse,
-            },
+            {"role": "user", "content": question},
+            {"role": "assistant", "content": reponse_chatbot(question)},
         ]
 
     def envoyer_question_chat():
-        # Récupérer la question envoyée depuis le champ de saisie.
-        question = st.session_state.get(CHAT_INPUT_KEY, "")
-        traiter_question_chat(question)
+        traiter_question_chat(st.session_state.get(CHAT_INPUT_KEY, ""))
 
     def reinitialiser_chat():
-        # Réinitialiser uniquement le chatbot.
-        # Les filtres du dashboard et les projets restent inchangés.
         st.session_state[CHAT_MESSAGES_KEY] = [
-            {
-                "role": "assistant",
-                "content": CHAT_WELCOME,
-            }
+            {"role": "assistant", "content": CHAT_WELCOME}
         ]
-
         st.session_state[CHAT_INPUT_KEY] = ""
 
     # ÉTAPE 6 — Préparer l'avatar sans réduire sa résolution

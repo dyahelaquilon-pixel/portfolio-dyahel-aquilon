@@ -49,12 +49,84 @@ PROJECTS = [
         # Toutes les pages PNG sont incluses, sans nombre imposé.
         # À PERSONNALISER : nommer les fichiers slide_01.png, slide_02.png, etc.
         # Relancer Streamlit après avoir ajouté les fichiers, chargés à l'import.
-        "context": "",
-        "objective": "",
-        "role": "",
-        "steps": [],  # Exemple de structure : ["Votre première étape", ...].
-        "choices": [],  # Pour chaque entrée : votre choix et sa justification.
-        "learning": "",
+                # CONTEXTE — Présenter le cadre étudiant et la demande du brief
+        "context": (
+            "Réalisé dans le cadre du module « Data en image » à l’EFREI, "
+            "ce projet étudiant consistait à transformer des données réelles "
+            "en contenus visuels accessibles au grand public. Le brief demandait "
+            "de sélectionner des chiffres sourcés et de les présenter sur "
+            "Illustrator dans deux formats : un carrousel LinkedIn et une "
+            "infographie A4.\n\n"
+            "Mon carrousel « Le café dans le monde » répond à cette demande "
+            "en utilisant un sujet du quotidien pour présenter des informations "
+            "sur sa production, sa consommation et son impact environnemental."
+        ),
+
+        # OBJECTIF — Expliquer l'utilité du contenu pour son public
+        "objective": (
+            "Rendre des informations chiffrées sur le café compréhensibles "
+            "et intéressantes à travers une lecture progressive, adaptée "
+            "au format carrousel sur LinkedIn."
+        ),
+
+        # RÔLE — Décrire le travail réalisé
+        "role": (
+            "Conception éditoriale et graphique du carrousel sur Illustrator : "
+            "sélection des informations, rédaction des textes courts, "
+            "organisation des diapositives et mise en page."
+        ),
+
+        # DÉMARCHE — Résumer les principales étapes du projet
+        "steps": [
+            (
+                "Définir un angle autour du café dans le monde, "
+                "de sa production à sa consommation."
+            ),
+            (
+                "Sélectionner les informations chiffrées et leurs références "
+                "pour construire le contenu."
+            ),
+            (
+                "Organiser les informations dans un fil de lecture, "
+                "avec une couverture qui introduit le sujet."
+            ),
+            (
+                "Associer les chiffres à des textes courts et à des "
+                "éléments graphiques pour faciliter leur compréhension."
+            ),
+            (
+                "Mettre en page les diapositives sur Illustrator "
+                "en conservant une identité visuelle cohérente."
+            ),
+        ],
+
+        # CHOIX — Relier les décisions graphiques à leur intention
+        "choices": [
+            (
+                "Partir du café du matin pour introduire un sujet familier "
+                "et donner envie de découvrir les données qui se cachent derrière."
+            ),
+            (
+                "Utiliser une palette de bruns et de beiges, ainsi que des "
+                "illustrations de grains, pour rappeler l’univers du café."
+            ),
+            (
+                "Hiérarchiser les titres, les chiffres et les explications "
+                "pour permettre une lecture rapide."
+            ),
+            (
+                "Répartir le contenu sur plusieurs diapositives pour "
+                "accompagner la découverte des informations progressivement."
+            ),
+        ],
+
+        # APPRENTISSAGES — À PERSONNALISER selon votre retour d'expérience
+        "learning": (
+            "Ce projet m’a permis de travailler la synthèse d’informations, "
+            "la hiérarchie visuelle et la mise en récit de données. "
+            "Il fait le lien entre mon intérêt pour l’analyse et mes "
+            "compétences en création de contenus."
+        ),
         "external_url": "",  # À PERSONNALISER : URL https de la publication.
         "external_label": "Voir la publication LinkedIn",
     },
